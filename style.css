@@ -14,17 +14,19 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: "Montserrat", sans-serif;
   color: var(--text-dark);
   background: radial-gradient(circle at top, #eaf4fd 0%, #f9f3e8 60%, #e9f2fa 100%);
   overflow-x: hidden;
   display: flex;
   justify-content: center;
-  padding: 24px 12px 48px;
+  padding: clamp(10px, 3vw, 24px) clamp(8px, 2.5vw, 14px) 40px;
 }
 
 /* Confetti Canvas */
@@ -63,6 +65,8 @@ body {
 .intro-overlay {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 50;
   background: linear-gradient(155deg, #dff0fc 0%, #fdfaf3 55%, #e8f3fc 100%);
   display: flex;
@@ -79,10 +83,10 @@ body {
 }
 
 .intro-card {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 2px solid var(--gold-soft);
   border-radius: 28px;
-  padding: 40px 30px;
+  padding: clamp(28px, 7vw, 40px) clamp(20px, 6vw, 30px);
   text-align: center;
   max-width: 390px;
   width: 100%;
@@ -94,8 +98,13 @@ body {
   animation: floatSlow 3.5s ease-in-out infinite;
 }
 
+.intro-bow svg {
+  width: clamp(110px, 34vw, 140px);
+  height: auto;
+}
+
 .intro-tag {
-  font-size: 0.78rem;
+  font-size: clamp(0.68rem, 2.6vw, 0.78rem);
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -104,28 +113,31 @@ body {
 
 .intro-name {
   font-family: "Cormorant Garamond", serif;
-  font-size: 2.3rem;
+  font-size: clamp(1.9rem, 7vw, 2.3rem);
   color: var(--blue-deep);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .open-btn {
   background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
   color: var(--white);
   border: none;
-  padding: 14px 28px;
+  min-height: 48px;
+  padding: 13px 26px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: clamp(0.82rem, 3.2vw, 0.9rem);
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 10px 22px rgba(61, 99, 135, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: pulseBtn 2.2s infinite;
 }
 
-.open-btn:hover {
+.open-btn:hover,
+.open-btn:active {
   transform: translateY(-2px) scale(1.03);
 }
 
@@ -147,8 +159,8 @@ body {
   overflow: hidden;
   background: linear-gradient(180deg, #fffdf8 0%, #f5faff 52%, #fdf8ee 100%);
   border: 1.5px solid rgba(201, 169, 110, 0.45);
-  border-radius: 32px;
-  padding: 0 24px 36px;
+  border-radius: clamp(22px, 5vw, 32px);
+  padding: 0 clamp(14px, 4vw, 24px) clamp(24px, 6vw, 36px);
   box-shadow: 0 24px 60px rgba(61, 99, 135, 0.14);
   text-align: center;
 }
@@ -166,6 +178,7 @@ body {
   border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
   pointer-events: auto;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: inset -6px -10px 14px rgba(0, 0, 0, 0.08), inset 6px 8px 12px rgba(255, 255, 255, 0.5);
   animation: bob ease-in-out infinite;
   transition: transform 0.18s ease, opacity 0.2s ease;
@@ -174,10 +187,10 @@ body {
 .balloon::after {
   content: "";
   position: absolute;
-  bottom: -24px;
+  bottom: -22px;
   left: 50%;
   width: 1.2px;
-  height: 24px;
+  height: 22px;
   background: rgba(90, 115, 140, 0.35);
 }
 
@@ -200,8 +213,13 @@ body {
 .top-bow {
   position: relative;
   z-index: 3;
-  margin-top: -10px;
+  margin-top: -8px;
   margin-bottom: 4px;
+}
+
+.top-bow svg {
+  width: clamp(160px, 46vw, 220px);
+  height: auto;
 }
 
 .float-slow {
@@ -217,12 +235,12 @@ body {
 .hero-block {
   position: relative;
   z-index: 3;
-  margin-bottom: 24px;
+  margin-bottom: clamp(18px, 4vw, 24px);
 }
 
 .script-title {
   font-family: "Great Vibes", cursive;
-  font-size: clamp(3rem, 11vw, 4.1rem);
+  font-size: clamp(2.6rem, 11vw, 4.1rem);
   font-weight: 400;
   color: var(--blue-deep);
   line-height: 1.05;
@@ -232,19 +250,21 @@ body {
 
 /* Baby Photo Frame */
 .photo-frame {
-  width: 148px;
-  height: 148px;
-  margin: 0 auto 14px;
+  width: clamp(120px, 34vw, 152px);
+  height: clamp(120px, 34vw, 152px);
+  margin: 0 auto 12px;
   padding: 5px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gold), #fff4d8, var(--blue-mid));
   box-shadow: 0 12px 28px rgba(61, 99, 135, 0.22);
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform 0.3s ease;
   animation: gentleGlow 3.2s ease-in-out infinite;
 }
 
-.photo-frame:hover {
+.photo-frame:hover,
+.photo-frame:active {
   transform: scale(1.06) rotate(-1.5deg);
 }
 
@@ -263,7 +283,7 @@ body {
 }
 
 .eyebrow {
-  font-size: 0.72rem;
+  font-size: clamp(0.65rem, 2.4vw, 0.72rem);
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -271,15 +291,15 @@ body {
 
 .baby-name {
   font-family: "Cormorant Garamond", serif;
-  font-size: 2rem;
+  font-size: clamp(1.7rem, 6vw, 2.05rem);
   font-weight: 700;
   color: var(--gold);
-  margin: 2px 0 10px;
+  margin: 2px 0 8px;
 }
 
 .event-date {
   font-family: "Cormorant Garamond", serif;
-  font-size: 2.35rem;
+  font-size: clamp(1.9rem, 7vw, 2.35rem);
   font-weight: 700;
   color: var(--blue-deep);
   line-height: 1;
@@ -291,40 +311,43 @@ body {
   display: inline-block;
   background: var(--blue-mid);
   color: var(--white);
-  font-size: 0.85rem;
+  font-size: clamp(0.74rem, 2.8vw, 0.85rem);
   font-weight: 700;
   letter-spacing: 3px;
-  padding: 6px 28px;
+  padding: 6px 26px;
   clip-path: polygon(0 0, 100% 0, 93% 50%, 100% 100%, 0 100%, 7% 50%);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 /* Compact Countdown */
 .mini-countdown {
   display: inline-flex;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.82);
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(6px, 2.5vw, 12px);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(127, 178, 229, 0.35);
   border-radius: 16px;
-  padding: 8px 16px;
+  padding: 8px clamp(10px, 3vw, 16px);
   box-shadow: 0 6px 18px rgba(61, 99, 135, 0.08);
+  max-width: 100%;
 }
 
 .mini-countdown div {
-  min-width: 44px;
+  min-width: 40px;
 }
 
 .mini-countdown span {
   display: block;
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.45rem;
+  font-size: clamp(1.25rem, 4.5vw, 1.48rem);
   font-weight: 700;
   color: var(--blue-deep);
   line-height: 1;
 }
 
 .mini-countdown small {
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   color: var(--text-muted);
@@ -346,9 +369,9 @@ body {
 }
 
 .interactive-stop {
-  padding: 12px 14px;
+  padding: clamp(10px, 3vw, 14px);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(184, 216, 245, 0.45);
   backdrop-filter: blur(4px);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -366,13 +389,13 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 8px;
   margin-bottom: 4px;
 }
 
 .stop-script {
   font-family: "Great Vibes", cursive;
-  font-size: 2rem;
+  font-size: clamp(1.65rem, 6vw, 2rem);
   color: var(--blue-deep);
   line-height: 1;
 }
@@ -383,16 +406,17 @@ body {
   gap: 4px;
   background: #eaf4fd;
   color: var(--blue-deep);
-  font-size: 0.78rem;
+  font-size: clamp(0.7rem, 2.5vw, 0.78rem);
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid rgba(127, 178, 229, 0.4);
+  white-space: nowrap;
 }
 
 .venue-name {
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.45rem;
+  font-size: clamp(1.2rem, 4.4vw, 1.45rem);
   font-weight: 700;
   color: var(--text-dark);
   line-height: 1.15;
@@ -400,7 +424,7 @@ body {
 
 .venue-city {
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 3.2vw, 1.05rem);
   font-style: italic;
   color: var(--text-muted);
   margin-bottom: 8px;
@@ -415,7 +439,8 @@ body {
   color: var(--blue-deep);
   text-decoration: none;
   border-bottom: 1.5px solid var(--gold);
-  padding-bottom: 1px;
+  padding: 4px 0 2px;
+  touch-action: manipulation;
 }
 
 .map-chip:hover {
@@ -441,7 +466,7 @@ body {
 
 /* Winding Road */
 .road-container {
-  margin: -18px 0 -22px;
+  margin: -14px 0 -18px;
   position: relative;
   z-index: 2;
 }
@@ -465,14 +490,14 @@ body {
 .card-footer {
   position: relative;
   z-index: 3;
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 24px;
+  padding-top: 18px;
   border-top: 1px dashed rgba(201, 169, 110, 0.55);
 }
 
 .footer-note {
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.2rem;
+  font-size: clamp(1.08rem, 3.8vw, 1.2rem);
   font-style: italic;
   color: var(--blue-deep);
   margin-bottom: 14px;
@@ -482,6 +507,7 @@ body {
   background: linear-gradient(135deg, var(--gold), #b89150);
   color: var(--white);
   border: none;
+  min-height: 44px;
   padding: 11px 26px;
   border-radius: 999px;
   font-family: inherit;
@@ -489,11 +515,13 @@ body {
   font-weight: 600;
   letter-spacing: 0.6px;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 8px 18px rgba(201, 169, 110, 0.35);
   transition: transform 0.2s ease;
 }
 
-.celebrate-btn:hover {
+.celebrate-btn:hover,
+.celebrate-btn:active {
   transform: translateY(-2px) scale(1.04);
 }
 
@@ -515,14 +543,48 @@ body {
   transform: translateY(0);
 }
 
-@media (max-width: 440px) {
-  .invite-card {
-    padding: 0 14px 28px;
+/* Extra Mobile Refinements */
+@media (max-width: 480px) {
+  .balloon {
+    transform-origin: center;
+    scale: 0.78;
+    opacity: 0.9;
   }
+
   .stop-row {
-    grid-template-columns: 1.3fr 0.9fr;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 8px;
   }
-  .venue-name {
-    font-size: 1.25rem;
+
+  .scene-svg {
+    max-width: 115px;
+  }
+
+  .road-container {
+    margin: -8px 0 -10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .stop-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .stop-header {
+    justify-content: center;
+  }
+
+  .scene-svg {
+    max-width: 120px;
+    margin-top: 4px;
+  }
+
+  .road-container {
+    margin: 2px 0;
+  }
+
+  .balloon {
+    scale: 0.68;
   }
 }
