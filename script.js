@@ -156,3 +156,114 @@ function updateCountdown() {
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+// --- Built-in Default Music-Box Lullaby (No MP3 Needed) ---
+const musicToggle = document.getElementById("musicToggle");
+let audioCtx = null;
+let isMuted = false;
+let musicTimer = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+// Plays one soft music-box note
+function playBellNote(freq, duration = 0.9, volume = 0.1) {
+  if (isMuted || !freq) return;
+  const ctx = getAudioContext();
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.05);
+}
+
+// Gentle Brahms' Lullaby melody: [frequency in Hz, beat length in seconds]
+const lullaby = [
+  [329.63, 0.38], [329.63, 0.38], [392.00, 0.85], [0, 0.15],
+  [329.63, 0.38], [329.63, 0.38], [392.00, 0.85], [0, 0.15],
+  [329.63, 0.38], [392.00, 0.38], [523.25, 0.72], [493.88, 0.50],
+  [440.00, 0.50], [440.00, 0.50], [392.00, 0.85], [0, 0.25],
+
+  [293.66, 0.38], [329.63, 0.38], [349.23, 0.72], [293.66, 0.55], [0, 0.15],
+  [293.66, 0.38], [329.63, 0.38], [349.23, 0.85], [0, 0.15],
+  [293.66, 0.38], [349.23, 0.38], [493.88, 0.45], [440.00, 0.45],
+  [392.00, 0.50], [493.88, 0.50], [523.25, 1.15], [0, 0.6]
+];
+
+let noteIndex = 0;
+
+function startMusicBox() {
+  if (musicTimer) return;
+  const playNext = () => {
+    const [freq, waitSec] = lullaby[noteIndex];
+    if (freq > 0) playBellNote(freq, Math.max(0.9, waitSec * 1.6), 0.1);
+    noteIndex = (noteIndex + 1) % lullaby.length;
+    musicTimer = setTimeout(playNext, waitSec * 1000);
+  };
+  playNext();
+}
+
+// Soft balloon "pop" sound effect
+function playPopSound() {
+  if (isMuted) return;
+  const ctx = getAudioContext();
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(520, now);
+  osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
+
+  gain.gain.setValueAtTime(0.32, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.1);
+}
+
+// Sparkle / chime sound effect
+function playSparkleSound() {
+  if (isMuted) return;
+  const ctx = getAudioContext();
+  const now = ctx.currentTime;
+  [659.25, 880, 1174.66].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now + i * 0.06);
+
+    gain.gain.setValueAtTime(0.12, now + i * 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.35);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + i * 0.06);
+    osc.stop(now + i * 0.06 + 0.36);
+  });
+}
+
+// Mute / Unmute toggle
+musicToggle.addEventListener("click", () => {
+  isMuted = !isMuted;
+  musicToggle.textContent = isMuted ? "🔇" : "🔊";
+});
