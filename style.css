@@ -588,3 +588,29 @@ body {
     scale: 0.68;
   }
 }
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-soft);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 16px rgba(61, 99, 135, 0.18);
+  font-size: 1.15rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.music-toggle:hover,
+.music-toggle:active {
+  transform: scale(1.08);
+}
+
+.music-toggle.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
