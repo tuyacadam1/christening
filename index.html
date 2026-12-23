@@ -1,1 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christening of Baby Zairon Nathanael</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">Zairon Nathanael</div>
+    <ul class="nav-links">
+      <li><a href="#details">Details</a></li>
+      <li><a href="#godparents">Godparents</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <p class="subtitle">Together with our family, we invite you to the</p>
+      <p class="badge">Christening &amp; Dedication</p>
+      <h1>Zairon Nathanael</h1>
+      <p class="date-line">Saturday, May 16, 2026 &bull; 10:00 AM</p>
+
+      <!-- Countdown Timer -->
+      <div class="countdown" id="countdown">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Days</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Mins</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Secs</small>
+        </div>
+      </div>
+
+      <a href="#rsvp" class="btn-primary">RSVP Now</a>
+    </div>
+  </header>
+
+  <!-- Welcome Quote -->
+  <section class="section quote-section">
+    <div class="container narrow">
+      <p class="script-quote">
+        "For this child we have prayed, and the Lord has granted the desires of our hearts."
+      </p>
+      <span class="quote-ref">— 1 Samuel 1:27</span>
+      <p class="parents-note">
+        With love and gratitude,<br />
+        <strong>John &amp; Maria Cruz</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- Event Details -->
+  <section class="section details-section" id="details">
+    <div class="container">
+      <h2 class="section-title">Event Details</h2>
+      <p class="section-subtitle">We can't wait to celebrate this special milestone with you.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">&#10013;</div>
+          <h3>The Ceremony</h3>
+          <p class="card-time">10:00 AM &ndash; 11:00 AM</p>
+          <p class="card-place">St. Joseph Parish Church</p>
+          <p class="card-address">123 Maple Avenue, Downtown</p>
+          <a href="https://maps.google.com" target="_blank" rel="noopener" class="card-link">View Map &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">&#127869;</div>
+          <h3>The Reception</h3>
+          <p class="card-time">12:00 PM &ndash; 3:00 PM</p>
+          <p class="card-place">The Garden Pavilion</p>
+          <p class="card-address">456 Oakridge Street, Suite B</p>
+          <a href="https://maps.google.com" target="_blank" rel="noopener" class="card-link">View Map &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">&#128085;</div>
+          <h3>Dress Code</h3>
+          <p class="card-time">Smart Casual</p>
+          <p class="card-place">Soft Pastels &amp; Neutrals</p>
+          <p class="card-address">Shades of baby blue, white, cream, or beige are warmly encouraged.</p>
+          <div class="swatches">
+            <span class="swatch" style="background:#a7c7e7;" title="Baby Blue"></span>
+            <span class="swatch" style="background:#fdfbf7; border:1px solid #d6cfc2;" title="Cream"></span>
+            <span class="swatch" style="background:#e6d5b8;" title="Warm Beige"></span>
+            <span class="swatch" style="background:#c9a96e;" title="Soft Gold"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Godparents Section -->
+  <section class="section godparents-section" id="godparents">
+    <div class="container">
+      <h2 class="section-title">Godparents</h2>
+      <p class="section-subtitle">Guiding lights for Zairon's journey ahead.</p>
+
+      <div class="godparents-grid">
+        <div class="gp-column">
+          <h3>Ninongs</h3>
+          <ul>
+            <li>Mr. Carlo Reyes</li>
+            <li>Mr. Daniel Santos</li>
+            <li>Mr. Mark Villanueva</li>
+            <li>Mr. Miguel Torres</li>
+          </ul>
+        </div>
+        <div class="gp-column">
+          <h3>Ninangs</h3>
+          <ul>
+            <li>Ms. Sofia Mendoza</li>
+            <li>Mrs. Claire Bautista</li>
+            <li>Ms. Anna Garcia</li>
+            <li>Ms. Bea Lim</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP Section -->
+  <section class="section rsvp-section" id="rsvp">
+    <div class="container narrow">
+      <h2 class="section-title">RSVP</h2>
+      <p class="section-subtitle">Kindly respond by May 1, 2026 so we can save your seat.</p>
+
+      <form id="rsvpForm" class="rsvp-form">
+        <div class="form-group">
+          <label for="guestName">Full Name *</label>
+          <input type="text" id="guestName" required placeholder="e.g., Jane Doe" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="attendance">Will you attend? *</label>
+            <select id="attendance" required>
+              <option value="yes">Joyfully Accepts</option>
+              <option value="no">Regretfully Declines</option>
+            </select>
+          </div>
+          <div class="form-group" id="guestsGroup">
+            <label for="guestCount">Number of Guests</label>
+            <input type="number" id="guestCount" min="1" max="10" value="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">A Wish for Zairon (Optional)</label>
+          <textarea id="message" rows="3" placeholder="Leave a short blessing or note..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Send RSVP</button>
+      </form>
+
+      <div id="rsvpConfirmation" class="confirmation hidden">
+        <h3>Thank you!</h3>
+        <p id="confirmationText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>With love, John, Maria &amp; Baby Zairon Nathanael</p>
+    <small>Your presence and prayers are the greatest gifts of all.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
