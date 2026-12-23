@@ -78,10 +78,14 @@ const openBtn = document.getElementById("openBtn");
 const reveals = document.querySelectorAll(".reveal");
 
 openBtn.addEventListener("click", (e) => {
+  getAudioContext();
+  startMusicBox();
+  musicToggle.classList.remove("hidden");
+  playSparkleSound();
+
   introOverlay.classList.add("opened");
   burstConfetti(e.clientX, e.clientY, 75);
 
-  // Stagger card sections into view
   reveals.forEach((el, idx) => {
     setTimeout(() => el.classList.add("visible"), 260 + idx * 200);
   });
@@ -111,24 +115,26 @@ balloonConfigs.forEach(cfg => {
   b.style.animationDuration = cfg.dur;
 
   b.addEventListener("click", () => {
-    const rect = b.getBoundingClientRect();
-    burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
-    b.classList.add("popped");
+  playPopSound();
+  const rect = b.getBoundingClientRect();
+  burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+  b.classList.add("popped");
 
-    // Gently respawn balloon after 4 seconds
-    setTimeout(() => b.classList.remove("popped"), 4000);
-  });
+  setTimeout(() => b.classList.remove("popped"), 4000);
+});
 
   balloonField.appendChild(b);
 });
 
 // 6. Sparkle Burst on Photo & Celebrate Button
 document.getElementById("photoFrame").addEventListener("click", (e) => {
+  playSparkleSound();
   const rect = e.currentTarget.getBoundingClientRect();
   burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
 });
 
 document.getElementById("celebrateBtn").addEventListener("click", (e) => {
+  playSparkleSound();
   const rect = e.currentTarget.getBoundingClientRect();
   burstConfetti(rect.left + rect.width / 2, rect.top, 80);
 });
