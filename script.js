@@ -1,5 +1,5 @@
 // 1. Set Zairon's Christening Date & Time
-const eventDate = new Date("May 16, 2026 10:00:00").getTime();
+const eventDate = new Date("January 9, 2027 6:00:00").getTime();
 
 // 2. Bokeh Background Generator
 const bokehLayer = document.getElementById("bokehLayer");
