@@ -3,187 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christening of Baby Zairon Nathanael</title>
+  <title>Save the Date — Zairon Nathanael</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-brand">Zairon Nathanael</div>
-    <ul class="nav-links">
-      <li><a href="#details">Details</a></li>
-      <li><a href="#godparents">Godparents</a></li>
-      <li><a href="#rsvp">RSVP</a></li>
-    </ul>
-  </nav>
+  <!-- Background bokeh & confetti canvas -->
+  <canvas id="confettiCanvas"></canvas>
+  <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="hero-content">
-      <p class="subtitle">Together with our family, we invite you to the</p>
-      <p class="badge">Christening &amp; Dedication</p>
-      <h1>Zairon Nathanael</h1>
-      <p class="date-line">Saturday, May 16, 2026 &bull; 10:00 AM</p>
+  <!-- Opening Envelope Overlay -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-card">
+      <div class="intro-bow">
+        <svg viewBox="0 0 180 80" width="140">
+          <path d="M90 40 C60 5, 10 10, 15 45 C20 75, 65 55, 90 40 Z" fill="#9bc7ef" stroke="#75a9db" stroke-width="2"/>
+          <path d="M90 40 C120 5, 170 10, 165 45 C160 75, 115 55, 90 40 Z" fill="#9bc7ef" stroke="#75a9db" stroke-width="2"/>
+          <path d="M84 42 L60 78 L78 72 L90 50 Z" fill="#82b5e5"/>
+          <path d="M96 42 L120 78 L102 72 L90 50 Z" fill="#82b5e5"/>
+          <circle cx="90" cy="40" r="11" fill="#75a9db" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+      </div>
+      <p class="intro-tag">You're Invited to the Christening of</p>
+      <h2 class="intro-name">Zairon Nathanael</h2>
+      <button id="openBtn" class="open-btn">Tap to Open Invitation ✨</button>
+    </div>
+  </div>
 
-      <!-- Countdown Timer -->
-      <div class="countdown" id="countdown">
-        <div class="time-box">
-          <span id="days">00</span>
-          <small>Days</small>
-        </div>
-        <div class="time-box">
-          <span id="hours">00</span>
-          <small>Hours</small>
-        </div>
-        <div class="time-box">
-          <span id="minutes">00</span>
-          <small>Mins</small>
-        </div>
-        <div class="time-box">
-          <span id="seconds">00</span>
-          <small>Secs</small>
-        </div>
+  <!-- Main Invitation Card -->
+  <main class="invite-wrapper">
+    <section class="invite-card" id="inviteCard">
+
+      <!-- Poppable Balloons Layer -->
+      <div class="balloon-field" id="balloonField" aria-label="Decorative balloons"></div>
+
+      <!-- Top Bow Decoration -->
+      <div class="top-bow float-slow">
+        <svg viewBox="0 0 260 100" width="220" aria-hidden="true">
+          <defs>
+            <linearGradient id="bowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c3e0fa"/>
+              <stop offset="100%" stop-color="#7eb3e6"/>
+            </linearGradient>
+          </defs>
+          <path d="M130 42 C85 -5, 10 0, 18 48 C24 85, 92 62, 130 42 Z" fill="url(#bowGrad)" stroke="#6c9fd1" stroke-width="1.5"/>
+          <path d="M130 42 C175 -5, 250 0, 242 48 C236 85, 168 62, 130 42 Z" fill="url(#bowGrad)" stroke="#6c9fd1" stroke-width="1.5"/>
+          <path d="M122 46 L76 96 L104 88 L128 54 Z" fill="#8bbce9"/>
+          <path d="M138 46 L184 96 L156 88 L132 54 Z" fill="#8bbce9"/>
+          <ellipse cx="130" cy="43" rx="16" ry="13" fill="#77ace0" stroke="#e9f4ff" stroke-width="2"/>
+        </svg>
       </div>
 
-      <a href="#rsvp" class="btn-primary">RSVP Now</a>
-    </div>
-  </header>
+      <!-- Hero Title & Baby Photo -->
+      <header class="hero-block reveal">
+        <h1 class="script-title">Save the date</h1>
 
-  <!-- Welcome Quote -->
-  <section class="section quote-section">
-    <div class="container narrow">
-      <p class="script-quote">
-        "For this child we have prayed, and the Lord has granted the desires of our hearts."
-      </p>
-      <span class="quote-ref">— 1 Samuel 1:27</span>
-      <p class="parents-note">
-        With love and gratitude,<br />
-        <strong>John &amp; Maria Cruz</strong>
-      </p>
-    </div>
-  </section>
-
-  <!-- Event Details -->
-  <section class="section details-section" id="details">
-    <div class="container">
-      <h2 class="section-title">Event Details</h2>
-      <p class="section-subtitle">We can't wait to celebrate this special milestone with you.</p>
-
-      <div class="cards-grid">
-        <div class="card">
-          <div class="card-icon">&#10013;</div>
-          <h3>The Ceremony</h3>
-          <p class="card-time">10:00 AM &ndash; 11:00 AM</p>
-          <p class="card-place">St. Joseph Parish Church</p>
-          <p class="card-address">123 Maple Avenue, Downtown</p>
-          <a href="https://maps.google.com" target="_blank" rel="noopener" class="card-link">View Map &rarr;</a>
+        <div class="photo-frame" id="photoFrame" title="Tap for sparkles!">
+          <img src="zairon.png" alt="Baby Zairon Nathanael" class="baby-photo" />
         </div>
 
-        <div class="card">
-          <div class="card-icon">&#127869;</div>
-          <h3>The Reception</h3>
-          <p class="card-time">12:00 PM &ndash; 3:00 PM</p>
-          <p class="card-place">The Garden Pavilion</p>
-          <p class="card-address">456 Oakridge Street, Suite B</p>
-          <a href="https://maps.google.com" target="_blank" rel="noopener" class="card-link">View Map &rarr;</a>
-        </div>
+        <p class="eyebrow">Christening &amp; Dedication of</p>
+        <h2 class="baby-name">Zairon Nathanael</h2>
 
-        <div class="card">
-          <div class="card-icon">&#128085;</div>
-          <h3>Dress Code</h3>
-          <p class="card-time">Smart Casual</p>
-          <p class="card-place">Soft Pastels &amp; Neutrals</p>
-          <p class="card-address">Shades of baby blue, white, cream, or beige are warmly encouraged.</p>
-          <div class="swatches">
-            <span class="swatch" style="background:#a7c7e7;" title="Baby Blue"></span>
-            <span class="swatch" style="background:#fdfbf7; border:1px solid #d6cfc2;" title="Cream"></span>
-            <span class="swatch" style="background:#e6d5b8;" title="Warm Beige"></span>
-            <span class="swatch" style="background:#c9a96e;" title="Soft Gold"></span>
+        <!-- Date & Day Ribbon (matches reference) -->
+        <p class="event-date">May 16, 2026</p>
+        <div class="day-ribbon">SATURDAY</div>
+
+        <!-- Compact Live Countdown -->
+        <div class="mini-countdown" id="countdown">
+          <div><span id="days">00</span><small>Days</small></div>
+          <div><span id="hours">00</span><small>Hrs</small></div>
+          <div><span id="minutes">00</span><small>Mins</small></div>
+          <div><span id="seconds">00</span><small>Secs</small></div>
+        </div>
+      </header>
+
+      <!-- Route / Journey Section (Ceremony -> Road -> Reception) -->
+      <section class="journey-section reveal">
+
+        <!-- Ceremony Row -->
+        <div class="stop-row ceremony-row">
+          <div class="stop-text interactive-stop" tabindex="0">
+            <div class="stop-header">
+              <span class="stop-script">Ceremony</span>
+              <span class="time-pill">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                </svg>
+                10:00 am
+              </span>
+            </div>
+            <h3 class="venue-name">St. Joseph Parish Church</h3>
+            <p class="venue-city">City of Butuan</p>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="map-chip">Open Map &rarr;</a>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Godparents Section -->
-  <section class="section godparents-section" id="godparents">
-    <div class="container">
-      <h2 class="section-title">Godparents</h2>
-      <p class="section-subtitle">Guiding lights for Zairon's journey ahead.</p>
-
-      <div class="godparents-grid">
-        <div class="gp-column">
-          <h3>Ninongs</h3>
-          <ul>
-            <li>Mr. Carlo Reyes</li>
-            <li>Mr. Daniel Santos</li>
-            <li>Mr. Mark Villanueva</li>
-            <li>Mr. Miguel Torres</li>
-          </ul>
-        </div>
-        <div class="gp-column">
-          <h3>Ninangs</h3>
-          <ul>
-            <li>Ms. Sofia Mendoza</li>
-            <li>Mrs. Claire Bautista</li>
-            <li>Ms. Anna Garcia</li>
-            <li>Ms. Bea Lim</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RSVP Section -->
-  <section class="section rsvp-section" id="rsvp">
-    <div class="container narrow">
-      <h2 class="section-title">RSVP</h2>
-      <p class="section-subtitle">Kindly respond by May 1, 2026 so we can save your seat.</p>
-
-      <form id="rsvpForm" class="rsvp-form">
-        <div class="form-group">
-          <label for="guestName">Full Name *</label>
-          <input type="text" id="guestName" required placeholder="e.g., Jane Doe" />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="attendance">Will you attend? *</label>
-            <select id="attendance" required>
-              <option value="yes">Joyfully Accepts</option>
-              <option value="no">Regretfully Declines</option>
-            </select>
-          </div>
-          <div class="form-group" id="guestsGroup">
-            <label for="guestCount">Number of Guests</label>
-            <input type="number" id="guestCount" min="1" max="10" value="1" />
+          <!-- Illustrated Church SVG -->
+          <div class="stop-art bounce-on-hover" aria-hidden="true">
+            <svg viewBox="0 0 140 150" class="scene-svg">
+              <!-- Cross -->
+              <line x1="70" y1="6" x2="70" y2="28" stroke="#6c5236" stroke-width="4" stroke-linecap="round"/>
+              <line x1="60" y1="15" x2="80" y2="15" stroke="#6c5236" stroke-width="4" stroke-linecap="round"/>
+              <!-- Roof -->
+              <polygon points="70,24 28,68 112,68" fill="#89b5de" stroke="#4f6d8a" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="70,32 36,68 104,68" fill="#fcfaf5"/>
+              <!-- Round Window -->
+              <circle cx="70" cy="54" r="10" fill="#b7daf7" stroke="#4f6d8a" stroke-width="2"/>
+              <line x1="70" y1="44" x2="70" y2="64" stroke="#4f6d8a" stroke-width="1.8"/>
+              <line x1="60" y1="54" x2="80" y2="54" stroke="#4f6d8a" stroke-width="1.8"/>
+              <!-- Side Wings -->
+              <rect x="12" y="88" width="28" height="46" rx="3" fill="#fdfbf7" stroke="#4f6d8a" stroke-width="2"/>
+              <rect x="100" y="88" width="28" height="46" rx="3" fill="#fdfbf7" stroke="#4f6d8a" stroke-width="2"/>
+              <polygon points="10,89 26,74 42,89" fill="#a2c9ec" stroke="#4f6d8a" stroke-width="2"/>
+              <polygon points="98,89 114,74 130,89" fill="#a2c9ec" stroke="#4f6d8a" stroke-width="2"/>
+              <!-- Center Body -->
+              <rect x="38" y="68" width="64" height="66" fill="#ffffff" stroke="#4f6d8a" stroke-width="2.5"/>
+              <!-- Arched Door -->
+              <path d="M56 134 V104 A14 14 0 0 1 84 104 V134 Z" fill="#c9a96e" stroke="#4f6d8a" stroke-width="2"/>
+              <line x1="70" y1="90" x2="70" y2="134" stroke="#7d6034" stroke-width="1.8"/>
+              <!-- Side Windows -->
+              <path d="M19 112 V102 A7 7 0 0 1 33 102 V112 Z" fill="#b7daf7" stroke="#4f6d8a" stroke-width="1.6"/>
+              <path d="M107 112 V102 A7 7 0 0 1 121 102 V112 Z" fill="#b7daf7" stroke="#4f6d8a" stroke-width="1.6"/>
+              <!-- Base -->
+              <rect x="6" y="132" width="128" height="8" rx="4" fill="#d9cbb3"/>
+            </svg>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="message">A Wish for Zairon (Optional)</label>
-          <textarea id="message" rows="3" placeholder="Leave a short blessing or note..."></textarea>
+        <!-- Animated Winding S-Curve Road -->
+        <div class="road-container" aria-hidden="true">
+          <svg viewBox="0 0 320 130" class="road-svg">
+            <path id="roadPath" d="M235 4 C 245 48, 85 28, 120 72 C 145 104, 215 90, 225 126"
+                  fill="none" stroke="#46525f" stroke-width="26" stroke-linecap="round"/>
+            <path d="M235 4 C 245 48, 85 28, 120 72 C 145 104, 215 90, 225 126"
+                  fill="none" stroke="#7c8c9c" stroke-width="30" stroke-linecap="round" opacity="0.22"/>
+            <path class="road-dashes" d="M235 4 C 245 48, 85 28, 120 72 C 145 104, 215 90, 225 126"
+                  fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>
+            <!-- Tiny moving blue car -->
+            <g class="car-group">
+              <circle r="10" fill="#7cb3e6" stroke="#ffffff" stroke-width="2.5"/>
+              <circle r="3.5" fill="#fdfbf7"/>
+              <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#roadPath"/>
+              </animateMotion>
+            </g>
+          </svg>
         </div>
 
-        <button type="submit" class="btn-primary full-width">Send RSVP</button>
-      </form>
+        <!-- Reception Row -->
+        <div class="stop-row reception-row">
+          <div class="stop-text interactive-stop" tabindex="0">
+            <div class="stop-header">
+              <span class="stop-script">Reception</span>
+              <span class="time-pill">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                </svg>
+                11:30 am
+              </span>
+            </div>
+            <h3 class="venue-name">The Garden Pavilion</h3>
+            <p class="venue-city">City of Butuan</p>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="map-chip">Open Map &rarr;</a>
+          </div>
 
-      <div id="rsvpConfirmation" class="confirmation hidden">
-        <h3>Thank you!</h3>
-        <p id="confirmationText"></p>
-      </div>
-    </div>
-  </section>
+          <!-- Illustrated Restaurant SVG -->
+          <div class="stop-art bounce-on-hover" aria-hidden="true">
+            <svg viewBox="0 0 140 135" class="scene-svg">
+              <!-- Roof / Building -->
+              <rect x="18" y="42" width="104" height="82" rx="6" fill="#fcfaf5" stroke="#4f6d8a" stroke-width="2.5"/>
+              <rect x="10" y="24" width="120" height="22" rx="6" fill="#7fb2e5" stroke="#4f6d8a" stroke-width="2.5"/>
+              <!-- Awning scallops -->
+              <g fill="#c9a96e" stroke="#4f6d8a" stroke-width="1.8">
+                <path d="M14 46 h22 v10 a11 11 0 0 1 -22 0 z"/>
+                <path d="M36 46 h22 v10 a11 11 0 0 1 -22 0 z" fill="#fdfbf7"/>
+                <path d="M58 46 h22 v10 a11 11 0 0 1 -22 0 z"/>
+                <path d="M80 46 h22 v10 a11 11 0 0 1 -22 0 z" fill="#fdfbf7"/>
+                <path d="M102 46 h24 v10 a12 12 0 0 1 -24 0 z"/>
+              </g>
+              <!-- Sign Badge (Fork & Spoon) -->
+              <circle cx="70" cy="30" r="16" fill="#ffffff" stroke="#4f6d8a" stroke-width="2.2"/>
+              <path d="M64 21 v18 M61 21 v6 a3 3 0 0 0 6 0 v-6" stroke="#4f6d8a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <ellipse cx="76" cy="25" rx="3.2" ry="4.5" fill="none" stroke="#4f6d8a" stroke-width="1.8"/>
+              <line x1="76" y1="29.5" x2="76" y2="39" stroke="#4f6d8a" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Window -->
+              <rect x="28" y="76" width="44" height="30" rx="4" fill="#d4ebfd" stroke="#4f6d8a" stroke-width="2"/>
+              <line x1="50" y1="76" x2="50" y2="106" stroke="#4f6d8a" stroke-width="1.6"/>
+              <!-- Door -->
+              <path d="M84 124 V84 A13 13 0 0 1 110 84 V124 Z" fill="#89b5de" stroke="#4f6d8a" stroke-width="2"/>
+              <circle cx="104" cy="106" r="2.2" fill="#fdfbf7"/>
+              <!-- Ground -->
+              <rect x="6" y="122" width="128" height="8" rx="4" fill="#d9cbb3"/>
+            </svg>
+          </div>
+        </div>
+      </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <p>With love, John, Maria &amp; Baby Zairon Nathanael</p>
-    <small>Your presence and prayers are the greatest gifts of all.</small>
-  </footer>
+      <!-- Celebrate Action Footer -->
+      <footer class="card-footer reveal">
+        <p class="footer-note">With love and gratitude, we can't wait to celebrate with you!</p>
+        <button id="celebrateBtn" class="celebrate-btn">Tap to Celebrate 🎉</button>
+        <p class="hint-text">Psst... try popping the floating balloons!</p>
+      </footer>
+
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
