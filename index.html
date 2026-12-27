@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-
-  
 </head>
 <body>
-    <!-- Floating Mute / Unmute Button -->
+
+  <!-- Floating Mute / Unmute Button -->
   <button id="musicToggle" class="music-toggle hidden" aria-label="Toggle music">🔊</button>
+
   <!-- Background bokeh & confetti canvas -->
   <canvas id="confettiCanvas"></canvas>
   <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
@@ -71,7 +71,7 @@
         <p class="eyebrow">Christening &amp; Dedication of</p>
         <h2 class="baby-name">Zairon Nathanael</h2>
 
-        <!-- Date & Day Ribbon (matches reference) -->
+        <!-- Date & Day Ribbon -->
         <p class="event-date">January 9, 2027</p>
         <div class="day-ribbon">SATURDAY</div>
 
@@ -84,7 +84,7 @@
         </div>
       </header>
 
-      <!-- Route / Journey Section (Ceremony -> Road -> Reception) -->
+      <!-- Route / Journey Section -->
       <section class="journey-section reveal">
 
         <!-- Ceremony Row -->
@@ -97,41 +97,37 @@
                   <circle cx="12" cy="12" r="9"/>
                   <path d="M12 7v5l3 2" stroke-linecap="round"/>
                 </svg>
-                10:00 am
+                3:00 PM
               </span>
             </div>
-            <h3 class="venue-name">St. Joseph Parish Church</h3>
-            <p class="venue-city">City of Butuan</p>
-            <a href="https://maps.google.com" target="_blank" rel="noopener" class="map-chip">Open Map &rarr;</a>
+            <h3 class="venue-name">St. Vicente Ferrer Chapel</h3>
+            <p class="venue-city">Baybay, Lunao, Gingoog City</p>
+            <div class="schedule-notes">
+              <span><strong>3:00–4:00 PM:</strong> Mass</span>
+              <span><strong>4:00 PM:</strong> Christening</span>
+            </div>
+            <a href="https://maps.google.com/?q=St.+Vicente+Ferrer+Chapel+Lunao+Gingoog+City" target="_blank" rel="noopener" class="map-chip">Open Map &rarr;</a>
           </div>
 
           <!-- Illustrated Church SVG -->
           <div class="stop-art bounce-on-hover" aria-hidden="true">
             <svg viewBox="0 0 140 150" class="scene-svg">
-              <!-- Cross -->
               <line x1="70" y1="6" x2="70" y2="28" stroke="#6c5236" stroke-width="4" stroke-linecap="round"/>
               <line x1="60" y1="15" x2="80" y2="15" stroke="#6c5236" stroke-width="4" stroke-linecap="round"/>
-              <!-- Roof -->
               <polygon points="70,24 28,68 112,68" fill="#89b5de" stroke="#4f6d8a" stroke-width="2.5" stroke-linejoin="round"/>
               <polygon points="70,32 36,68 104,68" fill="#fcfaf5"/>
-              <!-- Round Window -->
               <circle cx="70" cy="54" r="10" fill="#b7daf7" stroke="#4f6d8a" stroke-width="2"/>
               <line x1="70" y1="44" x2="70" y2="64" stroke="#4f6d8a" stroke-width="1.8"/>
               <line x1="60" y1="54" x2="80" y2="54" stroke="#4f6d8a" stroke-width="1.8"/>
-              <!-- Side Wings -->
               <rect x="12" y="88" width="28" height="46" rx="3" fill="#fdfbf7" stroke="#4f6d8a" stroke-width="2"/>
               <rect x="100" y="88" width="28" height="46" rx="3" fill="#fdfbf7" stroke="#4f6d8a" stroke-width="2"/>
               <polygon points="10,89 26,74 42,89" fill="#a2c9ec" stroke="#4f6d8a" stroke-width="2"/>
               <polygon points="98,89 114,74 130,89" fill="#a2c9ec" stroke="#4f6d8a" stroke-width="2"/>
-              <!-- Center Body -->
               <rect x="38" y="68" width="64" height="66" fill="#ffffff" stroke="#4f6d8a" stroke-width="2.5"/>
-              <!-- Arched Door -->
               <path d="M56 134 V104 A14 14 0 0 1 84 104 V134 Z" fill="#c9a96e" stroke="#4f6d8a" stroke-width="2"/>
               <line x1="70" y1="90" x2="70" y2="134" stroke="#7d6034" stroke-width="1.8"/>
-              <!-- Side Windows -->
               <path d="M19 112 V102 A7 7 0 0 1 33 102 V112 Z" fill="#b7daf7" stroke="#4f6d8a" stroke-width="1.6"/>
               <path d="M107 112 V102 A7 7 0 0 1 121 102 V112 Z" fill="#b7daf7" stroke="#4f6d8a" stroke-width="1.6"/>
-              <!-- Base -->
               <rect x="6" y="132" width="128" height="8" rx="4" fill="#d9cbb3"/>
             </svg>
           </div>
@@ -146,7 +142,6 @@
                   fill="none" stroke="#7c8c9c" stroke-width="30" stroke-linecap="round" opacity="0.22"/>
             <path class="road-dashes" d="M235 4 C 245 48, 85 28, 120 72 C 145 104, 215 90, 225 126"
                   fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>
-            <!-- Tiny moving blue car -->
             <g class="car-group">
               <circle r="10" fill="#7cb3e6" stroke="#ffffff" stroke-width="2.5"/>
               <circle r="3.5" fill="#fdfbf7"/>
@@ -167,21 +162,19 @@
                   <circle cx="12" cy="12" r="9"/>
                   <path d="M12 7v5l3 2" stroke-linecap="round"/>
                 </svg>
-                11:30 am
+                After Ceremony
               </span>
             </div>
-            <h3 class="venue-name">The Garden Pavilion</h3>
-            <p class="venue-city">City of Butuan</p>
-            <a href="https://maps.google.com" target="_blank" rel="noopener" class="map-chip">Open Map &rarr;</a>
+            <h3 class="venue-name">Fred's Bistro</h3>
+            <p class="venue-city">Medina, Misamis Oriental</p>
+            <a href="https://maps.google.com/?q=Fred's+Bistro+Medina+Misamis+Oriental" target="_blank" rel="noopener" class="map-chip">Open Map &rarr;</a>
           </div>
 
           <!-- Illustrated Restaurant SVG -->
           <div class="stop-art bounce-on-hover" aria-hidden="true">
             <svg viewBox="0 0 140 135" class="scene-svg">
-              <!-- Roof / Building -->
               <rect x="18" y="42" width="104" height="82" rx="6" fill="#fcfaf5" stroke="#4f6d8a" stroke-width="2.5"/>
               <rect x="10" y="24" width="120" height="22" rx="6" fill="#7fb2e5" stroke="#4f6d8a" stroke-width="2.5"/>
-              <!-- Awning scallops -->
               <g fill="#c9a96e" stroke="#4f6d8a" stroke-width="1.8">
                 <path d="M14 46 h22 v10 a11 11 0 0 1 -22 0 z"/>
                 <path d="M36 46 h22 v10 a11 11 0 0 1 -22 0 z" fill="#fdfbf7"/>
@@ -189,20 +182,65 @@
                 <path d="M80 46 h22 v10 a11 11 0 0 1 -22 0 z" fill="#fdfbf7"/>
                 <path d="M102 46 h24 v10 a12 12 0 0 1 -24 0 z"/>
               </g>
-              <!-- Sign Badge (Fork & Spoon) -->
               <circle cx="70" cy="30" r="16" fill="#ffffff" stroke="#4f6d8a" stroke-width="2.2"/>
               <path d="M64 21 v18 M61 21 v6 a3 3 0 0 0 6 0 v-6" stroke="#4f6d8a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
               <ellipse cx="76" cy="25" rx="3.2" ry="4.5" fill="none" stroke="#4f6d8a" stroke-width="1.8"/>
               <line x1="76" y1="29.5" x2="76" y2="39" stroke="#4f6d8a" stroke-width="1.8" stroke-linecap="round"/>
-              <!-- Window -->
               <rect x="28" y="76" width="44" height="30" rx="4" fill="#d4ebfd" stroke="#4f6d8a" stroke-width="2"/>
               <line x1="50" y1="76" x2="50" y2="106" stroke="#4f6d8a" stroke-width="1.6"/>
-              <!-- Door -->
               <path d="M84 124 V84 A13 13 0 0 1 110 84 V124 Z" fill="#89b5de" stroke="#4f6d8a" stroke-width="2"/>
               <circle cx="104" cy="106" r="2.2" fill="#fdfbf7"/>
-              <!-- Ground -->
               <rect x="6" y="122" width="128" height="8" rx="4" fill="#d9cbb3"/>
             </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommended Attire & Gift Guide -->
+      <section class="info-cards reveal">
+        <div class="info-box">
+          <h3 class="info-script">Attire Guide</h3>
+          <p class="info-lead"><strong>White, Red, or Blue</strong> (in any shade)</p>
+          <div class="swatch-row" aria-label="Color palette: white, red, and blue">
+            <span class="swatch white-swatch" title="White"></span>
+            <span class="swatch red-swatch" title="Red"></span>
+            <span class="swatch blue-swatch" title="Blue"></span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3 class="info-script">Gift Guide</h3>
+          <p class="info-lead">Your presence and prayers mean the most! If you wish to bless Zairon with a gift:</p>
+          <p class="gift-main"><strong>Cash</strong> or preferably <strong>Baby Clothes</strong></p>
+          <div class="gift-tags">
+            <span>Pajama</span>
+            <span>Sleeveless Shirts</span>
+            <span>Polo Shirts</span>
+            <span>Shorts</span>
+            <span>Pants</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Godparents Section (Edit names below) -->
+      <section class="godparents-box reveal">
+        <h3 class="info-script">Godparents</h3>
+        <div class="gp-grid">
+          <div class="gp-col">
+            <h4>Ninongs</h4>
+            <ul>
+              <li>Ninong Name 1</li>
+              <li>Ninong Name 2</li>
+              <li>Ninong Name 3</li>
+            </ul>
+          </div>
+          <div class="gp-col">
+            <h4>Ninangs</h4>
+            <ul>
+              <li>Ninang Name 1</li>
+              <li>Ninang Name 2</li>
+              <li>Ninang Name 3</li>
+            </ul>
           </div>
         </div>
       </section>
