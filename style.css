@@ -614,3 +614,134 @@ body {
   opacity: 0;
   pointer-events: none;
 }
+/* Mass & Christening time lines inside Ceremony box */
+.schedule-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  color: var(--text-dark);
+  margin: 4px 0 8px;
+}
+
+/* Attire & Gift Guide Cards */
+.info-cards {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.info-box,
+.godparents-box {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(184, 216, 245, 0.55);
+  border-radius: 20px;
+  padding: 16px 18px;
+  backdrop-filter: blur(4px);
+}
+
+.info-script {
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--blue-deep);
+  margin-bottom: 4px;
+}
+
+.info-lead {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.swatch-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.white-swatch {
+  background: #ffffff;
+  border: 2px solid #d5dce3;
+}
+
+.red-swatch {
+  background: linear-gradient(135deg, #e74c3c, #a93226);
+  border: 2px solid #ffffff;
+}
+
+.blue-swatch {
+  background: linear-gradient(135deg, #8ec5fc, #2c6aa0);
+  border: 2px solid #ffffff;
+}
+
+.gift-main {
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.gift-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gift-tags span {
+  background: #eaf4fd;
+  color: var(--blue-deep);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 178, 229, 0.45);
+}
+
+/* Godparents Section */
+.godparents-box {
+  position: relative;
+  z-index: 3;
+  margin-top: 14px;
+}
+
+.gp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.gp-col h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(184, 216, 245, 0.6);
+  padding-bottom: 4px;
+}
+
+.gp-col ul {
+  list-style: none;
+}
+
+.gp-col li {
+  font-size: 0.8rem;
+  padding: 3px 0;
+  color: var(--text-dark);
+}
+
+@media (max-width: 360px) {
+  .gp-grid {
+    grid-template-columns: 1fr;
+  }
+}
