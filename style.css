@@ -739,9 +739,10 @@ body {
 }
 
 .gp-col li {
-  font-size: 0.8rem;
+  font-size: clamp(0.7rem, 2.5vw, 0.8rem);
   padding: 3px 0;
   color: var(--text-dark);
+  white-space: nowrap;
 }
 
 @media (max-width: 360px) {
